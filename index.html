@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Alexander Pimentel | Solution Engineer & eCommerce Expert</title>
+    <meta name="description" content="Portfolio of Alexander Pimentel. Solution Engineer, Agile Coach & IT Operations Expert based in Barcelona. Specializing in Cross-Border eCommerce & API Integration.">
+    <meta name="keywords" content="Solution Engineer, eCommerce, API Integration, Global-e, Barcelona, Agile Coach, IT Operations, Cybersecurity, Alexander Pimentel">
+    <meta name="author" content="Alexander Pimentel">
+    
+    <style>
+        /* --- DESIGN VARIABLES --- */
+        :root {
+            --bg-color: #0f1115;
+            --card-bg: #1a1d26;
+            --primary: #ccff00; /* Neon Lime */
+            --accent: #7b2cbf; /* Deep Purple */
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --font-stack: 'Inter', 'Segoe UI', sans-serif;
+        }
+
+        /* --- RESET & BASE --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-stack);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- LANGUAGE SWITCHER LOGIC --- */
+        body.lang-de [lang="en"], body.lang-de [lang="es"] { display: none !important; }
+        body.lang-en [lang="de"], body.lang-en [lang="es"] { display: none !important; }
+        body.lang-es [lang="de"], body.lang-es [lang="en"] { display: none !important; }
+
+        /* --- UI COMPONENTS --- */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        
+        .btn {
+            display: inline-block; padding: 12px 30px; font-weight: bold; border-radius: 50px;
+            text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem; cursor: pointer;
+            border: 2px solid transparent; margin-right: 10px; margin-bottom: 10px;
+        }
+        .btn-primary { background-color: var(--primary); color: var(--bg-color); box-shadow: 0 0 20px rgba(204, 255, 0, 0.2); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 30px rgba(204, 255, 0, 0.5); }
+        .btn-linkedin { background-color: #0077b5; color: white; border: none; }
+        .btn-linkedin:hover { background-color: #005582; transform: translateY(-3px); }
+
+        /* --- HEADER & HERO --- */
+        .lang-switch {
+            position: fixed; top: 20px; right: 20px; z-index: 1000;
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(5px);
+            padding: 5px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .lang-btn {
+            background: none; border: none; color: #888; font-weight: bold;
+            cursor: pointer; padding: 5px 10px; transition: color 0.3s;
+        }
+        .lang-btn:hover { color: #fff; }
+        .lang-btn.active { color: var(--primary); text-decoration: underline; }
+
+        .hero {
+            min-height: 90vh; display: flex; align-items: center; justify-content: center;
+            background: radial-gradient(circle at 20% 20%, rgba(123, 44, 191, 0.1) 0%, transparent 40%);
+            padding-top: 60px;
+        }
+        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        
+        .profile-img-container { position: relative; width: 350px; height: 350px; margin: 0 auto; }
+        .profile-img {
+            width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+            border: 4px solid var(--primary); box-shadow: 0 0 50px rgba(204, 255, 0, 0.15);
+        }
+        .profile-badge {
+            position: absolute; bottom: 20px; right: 20px;
+            background: var(--card-bg); padding: 10px 20px; border-radius: 20px;
+            border: 1px solid var(--primary); color: var(--primary); font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        h1 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.1; margin-bottom: 20px; }
+        .highlight { color: var(--primary); }
+        .job-title { color: var(--text-muted); font-size: 1.2rem; margin-bottom: 30px; letter-spacing: 1px; text-transform: uppercase;}
+
+        /* --- SECTIONS & GENERAL --- */
+        section { padding: 80px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        h2 { font-size: 2.5rem; margin-bottom: 40px; text-align: center; }
+        
+        /* --- SKILLS & LANGUAGES --- */
+        .skills-grid { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-bottom: 40px; }
+        .skill-tag {
+            background: rgba(255,255,255,0.05); padding: 10px 20px; border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1); font-size: 0.9rem;
+        }
+        .skill-tag:hover { border-color: var(--primary); color: var(--primary); }
+
+        .lang-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; max-width: 800px; margin: 0 auto;
+        }
+        .lang-card {
+            background: var(--card-bg); padding: 20px; border-radius: 12px; text-align: center;
+            border-bottom: 3px solid var(--accent);
+        }
+        .lang-level { font-size: 0.8rem; color: var(--primary); font-weight: bold; letter-spacing: 1px; }
+        .lang-name { font-size: 1.2rem; font-weight: bold; margin-top: 5px; }
+
+        /* --- TIMELINE (RESUME) --- */
+        .timeline { position: relative; max-width: 800px; margin: 0 auto; }
+        .timeline::before {
+            content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--accent); opacity: 0.3;
+        }
+        .timeline-item { margin-bottom: 50px; padding-left: 40px; position: relative; }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -9px; top: 5px; width: 20px; height: 20px; background: var(--bg-color);
+            border: 2px solid var(--primary); border-radius: 50%; z-index: 2;
+        }
+        
+        .job-card {
+            background: var(--card-bg); padding: 30px; border-radius: 15px; border-left: 4px solid var(--primary); transition: transform 0.3s;
+        }
+        .job-card:hover { transform: translateX(10px); background: #20242e; }
+        .job-date { color: var(--primary); font-size: 0.85rem; font-weight: bold; margin-bottom: 5px; display: block; }
+        .job-role { font-size: 1.3rem; font-weight: bold; margin-bottom: 5px; }
+        .job-company { color: var(--text-muted); font-style: italic; margin-bottom: 15px; display: block; }
+        .job-desc ul { padding-left: 20px; margin-top: 10px; color: #ccc; }
+
+        /* --- CERTIFICATES & EDUCATION --- */
+        .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .edu-card {
+            background: linear-gradient(145deg, var(--card-bg), #15171e);
+            padding: 25px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);
+        }
+        .edu-card h4 { color: var(--text-main); margin-bottom: 5px; }
+        .edu-card p { font-size: 0.9rem; color: var(--text-muted); }
+        .edu-card .year { color: var(--primary); font-size: 0.8rem; font-weight: bold; margin-bottom: 10px; display: block; }
+
+        /* --- REFERENCES / LOGOS --- */
+        .ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .ref-card {
+            background: linear-gradient(135deg, var(--card-bg), #0f1115);
+            padding: 25px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.05); text-align: center;
+        }
+        .ref-icon { font-size: 1.8rem; margin-bottom: 10px; display: block; }
+
+        /* --- FOOTER --- */
+        footer { padding: 50px 0; text-align: center; font-size: 0.9rem; color: #666; }
+
+        @media (max-width: 768px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .profile-img-container { width: 250px; height: 250px; margin-bottom: 30px; }
+            .timeline::before { left: 20px; }
+            .timeline-item { padding-left: 50px; }
+            .timeline-item::before { left: 11px; }
+        }
+    </style>
+</head>
+<body class="lang-de">
+
+    <div class="lang-switch">
+        <button class="lang-btn active" onclick="setLang('de')" id="btn-de">DE</button>
+        <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+        <button class="lang-btn" onclick="setLang('es')" id="btn-es">ES</button>
+    </div>
+
+    <header class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <p class="highlight" style="font-weight: bold;">HELLO, I AM</p>
+                <h1>Alexander<br>Pimentel</h1>
+                
+                <p lang="de" class="job-title">Solution Engineer & eCommerce Experte</p>
+                <p lang="en" class="job-title">Solution Engineer & eCommerce Expert</p>
+                <p lang="es" class="job-title">Ingeniero de Soluciones & Experto en eCommerce</p>
+
+                <p lang="de" style="margin-bottom: 30px; color: #ccc;">
+                    Ich baue Brücken zwischen Technologie und Business. Mit über 10 Jahren Erfahrung in internationalem eCommerce, API-Integrationen und technischem Projektmanagement.
+                </p>
+                <p lang="en" style="margin-bottom: 30px; color: #ccc;">
+                    Building bridges between technology and business. With over 10 years of experience in international eCommerce, API integration, and technical project management.
+                </p>
+                <p lang="es" style="margin-bottom: 30px; color: #ccc;">
+                    Construyendo puentes entre la tecnología y los negocios. Con más de 10 años de experiencia en comercio electrónico internacional, integración de API y gestión de proyectos.
+                </p>
+
+                <div>
+                    <a href="https://www.linkedin.com/in/alexm89cgn/" target="_blank" class="btn btn-linkedin">LinkedIn Profile ↗</a>
+                    <a href="mailto:alexp@qosqoit.com" class="btn btn-primary">
+                        <span lang="de">Kontakt</span><span lang="en">Contact</span><span lang="es">Contactar</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="profile-img-container">
+                <img src="1730965030631.jpeg" alt="Alexander Pimentel" class="profile-img">
+                <div class="profile-badge">
+                    <span lang="de">📍 Barcelona, Spanien</span>
+                    <span lang="en">📍 Barcelona, Spain</span>
+                    <span lang="es">📍 Barcelona, España</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section>
+        <div class="container">
+            <h2 lang="de">Kompetenzen & Sprachen</h2>
+            <h2 lang="en">Skills & Languages</h2>
+            <h2 lang="es">Habilidades e Idiomas</h2>
+            
+            <div class="skills-grid">
+                <span class="skill-tag">Solutions Engineering</span>
+                <span class="skill-tag">Pre-Sales Consulting</span>
+                <span class="skill-tag">Cross-Border eCommerce</span>
+                <span class="skill-tag">API Integration (REST)</span>
+                <span class="skill-tag">Cybersecurity Tools</span>
+                <span class="skill-tag">Agile / Scrum</span>
+                <span class="skill-tag">Data Erasure</span>
+                <span class="skill-tag">IT Operations</span>
+            </div>
+
+            <div class="lang-grid">
+                <div class="lang-card">
+                    <span lang="de" class="lang-level">MUTTERSPRACHE</span>
+                    <span lang="en" class="lang-level">NATIVE</span>
+                    <span lang="es" class="lang-level">NATIVO</span>
+                    <div lang="de" class="lang-name">Deutsch 🇩🇪</div>
+                    <div lang="en" class="lang-name">German 🇩🇪</div>
+                    <div lang="es" class="lang-name">Alemán 🇩🇪</div>
+                </div>
+                <div class="lang-card">
+                    <span class="lang-level">C1 - PROFESSIONAL</span>
+                    <div lang="de" class="lang-name">Englisch 🇺🇸</div>
+                    <div lang="en" class="lang-name">English 🇺🇸</div>
+                    <div lang="es" class="lang-name">Inglés 🇺🇸</div>
+                </div>
+                <div class="lang-card">
+                    <span class="lang-level">B2 - CONVERSATIONAL</span>
+                    <div lang="de" class="lang-name">Spanisch 🇪🇸</div>
+                    <div lang="en" class="lang-name">Spanish 🇪🇸</div>
+                    <div lang="es" class="lang-name">Español 🇪🇸</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background-color: #151820;">
+        <div class="container">
+            <h2 lang="de">Zertifikate & Ausbildung</h2>
+            <h2 lang="en">Certificates & Education</h2>
+            <h2 lang="es">Certificados y Educación</h2>
+
+            <div class="edu-grid">
+                <div class="edu-card">
+                    <span class="year">2024 - 2025</span>
+                    <h4 class="highlight">University of the People</h4>
+                    <p lang="de">Computer & Info Systems Security</p>
+                    <p lang="en">Computer & Info Systems Security</p>
+                    <p lang="es">Seguridad de Sistemas Informáticos</p>
+                </div>
+                <div class="edu-card">
+                    <span class="year">CERTIFICATION</span>
+                    <h4 class="highlight">Managing Jira Cloud Projects</h4>
+                    <p>ACP-620 Certificate</p>
+                </div>
+                <div class="edu-card">
+                    <span class="year">CERTIFICATION</span>
+                    <h4 class="highlight">Certus Data Erasure Engineer</h4>
+                    <p>Certified Engineer</p>
+                </div>
+                <div class="edu-card">
+                    <span class="year">2019 - 2020</span>
+                    <h4 class="highlight">Improving Coaching Institute</h4>
+                    <p>Executive Coaching & International Coaching</p>
+                </div>
+                <div class="edu-card">
+                    <span class="year">2008 - 2011</span>
+                    <h4 class="highlight">Deutsche Telekom AG</h4>
+                    <p lang="de">IT-Systemkaufmann (IHK)</p>
+                    <p lang="en">IT Systems Management Assistant</p>
+                    <p lang="es">Asistente de Gestión de Sistemas TI</p>
+                </div>
+                 <div class="edu-card">
+                    <span class="year">TRAINING</span>
+                    <h4 class="highlight">Zendesk Training</h4>
+                    <p>Customer Service Agents</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="resume">
+        <div class="container">
+            <h2 lang="de">Berufserfahrung</h2>
+            <h2 lang="en">Work Experience</h2>
+            <h2 lang="es">Experiencia Laboral</h2>
+
+            <div class="timeline">
+                
+                <div class="timeline-item">
+                    <div class="job-card">
+                        <span class="job-date">Apr 2022 - Present</span>
+                        <h3 class="job-role">Solution Engineer</h3>
+                        <span class="job-company">Global-e | Barcelona</span>
+                        <div class="job-desc">
+                            <ul lang="de">
+                                <li>Design & Implementierung grenzüberschreitender eCommerce-Lösungen.</li>
+                                <li>Technische Beratung zu REST-APIs (Payment, Shipping).</li>
+                                <li>Strategische Zusammenarbeit mit internationalen Teams.</li>
+                            </ul>
+                            <ul lang="en">
+                                <li>Designed bespoke cross-border ecommerce solutions.</li>
+                                <li>Advised on REST API for Payment, Shipping, and Order Modification.</li>
+                                <li>Strategic collaboration with cross-functional teams.</li>
+                            </ul>
+                            <ul lang="es">
+                                <li>Diseño e implementación de soluciones de comercio electrónico transfronterizo.</li>
+                                <li>Asesoramiento sobre API REST para pagos y envíos.</li>
+                                <li>Colaboración estratégica con equipos internacionales.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="job-card">
+                        <span class="job-date">Aug 2018 - Present</span>
+                        <h3 class="job-role">Founder & Data Erasure Engineer</h3>
+                        <span class="job-company">QOSQO IT | Estonia/Remote</span>
+                        <div class="job-desc">
+                            <ul lang="de">
+                                <li>Management von zertifizierten Datenlöschungs-Projekten.</li>
+                                <li>Optimierung von Recycling-Prozessen.</li>
+                            </ul>
+                            <ul lang="en">
+                                <li>Managed project logistics for certified data erasure services.</li>
+                                <li>Streamlined recycling operations.</li>
+                            </ul>
+                            <ul lang="es">
+                                <li>Gestión de logística para servicios de borrado de datos.</li>
+                                <li>Optimización de operaciones de reciclaje.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="job-card">
+                        <span class="job-date">Feb 2021 - Nov 2021</span>
+                        <h3 class="job-role">IT-Service & Operations Lead</h3>
+                        <span class="job-company">Lovisa Pty Ltd | Cologne</span>
+                        <div class="job-desc">
+                            <ul lang="de">
+                                <li>Leitung der IT-Teams in DACH + Frankreich. Rollout von MDM Lösungen.</li>
+                            </ul>
+                            <ul lang="en">
+                                <li>Led IT teams in DACH + France. MDM solutions implementation.</li>
+                            </ul>
+                             <ul lang="es">
+                                <li>Liderazgo de equipos de TI en DACH y Francia.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="job-card">
+                        <span class="job-date">May 2017 - Dec 2018</span>
+                        <h3 class="job-role">Conversion Specialist & Agile Coach</h3>
+                        <span class="job-company">meinestadt.de GmbH</span>
+                        <div class="job-desc">
+                            <ul lang="de">
+                                <li>Optimierung von A/B-Testing Prozessen und Usability Labs.</li>
+                            </ul>
+                             <ul lang="en">
+                                <li>Optimized ongoing test processes (A/B) and hosted usability labs.</li>
+                            </ul>
+                            <ul lang="es">
+                                <li>Optimización de procesos de pruebas A/B y laboratorios de usabilidad.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="timeline-item">
+                    <div class="job-card">
+                        <span class="job-date">Oct 2015 - Apr 2017</span>
+                        <h3 class="job-role">eCommerce Consultant</h3>
+                        <span class="job-company">Publicis Pixelpark</span>
+                        <div class="job-desc">
+                            <ul lang="de">
+                                <li>Requirements Engineering, Onsite Consulting, Tag Manager Integration.</li>
+                            </ul>
+                             <ul lang="en">
+                                <li>Managed requirements, onsite consulting, tag manager integration.</li>
+                            </ul>
+                             <ul lang="es">
+                                <li>Gestión de requisitos, consultoría in situ, integración de gestores de etiquetas.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="job-card">
+                        <span class="job-date">Jun 2014 - Sep 2015</span>
+                        <h3 class="job-role">Webshop Admin & Support</h3>
+                        <span class="job-company">OmniDeal GmbH & Co. KG</span>
+                        <div class="job-desc">
+                            <ul lang="de">
+                                <li>Integration von Payment Providern, Marktplatz-Anbindung.</li>
+                            </ul>
+                             <ul lang="en">
+                                <li>Integrated payment providers, connected the marketplace.</li>
+                            </ul>
+                             <ul lang="es">
+                                <li>Integración de proveedores de pago, conexión con marketplaces.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="job-card">
+                        <span class="job-date">Feb 2012 - May 2014</span>
+                        <h3 class="job-role">Project Leader Payment Integration</h3>
+                        <span class="job-company">Klarna</span>
+                        <div class="job-desc">
+                            <ul lang="de">
+                                <li>Leitung von Payment-Integrationen für Enterprise-Kunden.</li>
+                            </ul>
+                             <ul lang="en">
+                                <li>Led payment integration projects in enterprise-level companies.</li>
+                            </ul>
+                            <ul lang="es">
+                                <li>Liderazgo de proyectos de integración de pagos para empresas.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="job-card">
+                        <span class="job-date">Sep 2011 - Jan 2012</span>
+                        <h3 class="job-role">Sales Assistant SaaS</h3>
+                        <span class="job-company">T-Systems</span>
+                        <div class="job-desc">
+                            <ul lang="de">
+                                <li>Support im Bereich SaaS Sales und Vertragsmanagement.</li>
+                            </ul>
+                             <ul lang="en">
+                                <li>Supported sales in the area of SaaS and contract negotiations.</li>
+                            </ul>
+                             <ul lang="es">
+                                <li>Soporte en ventas SaaS y negociaciones de contratos.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2 lang="de">Erfolgreiche Zusammenarbeit</h2>
+            <h2 lang="en">Trusted by Industry Leaders</h2>
+            <h2 lang="es">Confianza de Líderes de la Industria</h2>
+            
+            <p style="text-align: center; max-width: 600px; margin: 0 auto 40px auto; color: #aaa;">
+                <span lang="de">Projekte realisiert für und mit:</span>
+                <span lang="en">Projects realized for and with:</span>
+                <span lang="es">Proyectos realizados para y con:</span>
+            </p>
+
+            <div class="ref-grid">
+                <div class="ref-card">
+                    <span class="ref-icon">🌍</span>
+                    <h3>Global-e</h3>
+                </div>
+                <div class="ref-card">
+                    <span class="ref-icon">💳</span>
+                    <h3>Klarna</h3>
+                </div>
+                <div class="ref-card">
+                    <span class="ref-icon">📡</span>
+                    <h3>T-Systems</h3>
+                </div>
+                <div class="ref-card">
+                    <span class="ref-icon">🏙️</span>
+                    <h3>meinestadt.de</h3>
+                </div>
+                <div class="ref-card">
+                    <span class="ref-icon">🎨</span>
+                    <h3>Publicis Pixelpark</h3>
+                </div>
+                <div class="ref-card">
+                    <span class="ref-icon">💎</span>
+                    <h3>Lovisa</h3>
+                </div>
+                <div class="ref-card">
+                    <span class="ref-icon">🛍️</span>
+                    <h3>OmniDeal</h3>
+                </div>
+                <div class="ref-card">
+                    <span class="ref-icon">♻️</span>
+                    <h3>QOSQO IT</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h2 style="font-size: 1.5rem; margin-bottom: 20px;">Let's Connect</h2>
+            <div style="margin-bottom: 30px;">
+                <a href="mailto:alexp@qosqoit.com" class="btn btn-primary" style="font-size: 1rem; padding: 15px 40px;">
+                    ✉️ alexp@qosqoit.com
+                </a>
+                <a href="https://www.linkedin.com/in/alexm89cgn/" target="_blank" class="btn btn-linkedin" style="font-size: 1rem; padding: 15px 40px;">
+                    LinkedIn
+                </a>
+            </div>
+
+            <p>&copy; 2025 Alexander Pimentel. All rights reserved.</p>
+            <div style="margin-top: 20px; font-size: 0.8rem;">
+                <span lang="de">Keine Cookies. Kein Tracking. 100% DSGVO-konform.</span>
+                <span lang="en">No Cookies. No Tracking. 100% GDPR Compliant.</span>
+                <span lang="es">Sin Cookies. Sin Rastreo. 100% Cumplimiento GDPR.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function setLang(lang) {
+            document.body.classList.remove('lang-de', 'lang-en', 'lang-es');
+            document.body.classList.add('lang-' + lang);
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn-' + lang).classList.add('active');
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const userLang = navigator.language || navigator.userLanguage; 
+            if (userLang.startsWith('en')) { setLang('en'); }
+            else if (userLang.startsWith('es')) { setLang('es'); }
+            else { setLang('de'); }
+        });
+    </script>
+</body>
+</html>
